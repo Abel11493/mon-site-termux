@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align:center;background:white;padding:3rem;border-radius:10px;margin:2rem 0;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h1>🚀 Bienvenue sur mon site Termux !</h1>
+    <p><strong>Flask + Python + SQLite</strong> sur Android</p>
+    <p>👨‍💻 Créé en 2026 avec Termux</p>
+</div>
+
+<h2 style="color:#333;">📝 Derniers articles</h2>
+{% for post in posts %}
+<div style="background:white;padding:2rem;margin:1rem 0;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+    <h3 style="margin-top:0;">{{ post.titre }}</h3>
+    <p>{{ post.contenu[:250] }}...</p>
+    <small style="color:#666;">📅 {{ post.date_poste.strftime('%d/%m/%Y %H:%M') }}</small>
+</div>
+{% else %}
+<div style="background:#fff3cd;padding:2rem;border-radius:10px;">
+    <h3>Aucun article pour le moment</h3>
+    <p><a href="/admin" style="color:#007bff;">➕ Ajouter le premier !</a></p>
+</div>
+{% endfor %}
+
+<div style="text-align:center;margin:3rem 0;">
+    <a href="/admin" style="background:#28a745;color:white;padding:12px 24px;text-decoration:none;border-radius:5px;">✏️ Admin - Ajouter post</a>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon Site - Termux Flask</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav style="background:#333;padding:1rem;">
+        <a href="{{ url_for('index') }}" style="color:white;text-decoration:none;margin-right:20px;">🏠 Accueil</a>
+        <a href="{{ url_for('contact') }}" style="color:white;text-decoration:none;">📧 Contact</a>
+        <a href="{{ url_for('admin') }}" style="color:white;text-decoration:none;">⚙️ Admin</a>
+    </nav>
+    
+    <div style="max-width:800px;margin:0 auto;padding:20px;background:#f5f5f5;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div style="padding:1rem;margin:1rem 0;border-radius:5px;background:#d4edda;color:#155724;border:1px solid #c3e6cb;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

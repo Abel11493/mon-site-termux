@@ -1,0 +1,57 @@
+from flask import Flask, render_template, request, flash, redirect, url_for
+from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = 'votre_cle_secrete_super_securisee'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///posts.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+
+# Modèle pour les posts de blog
+class Post(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    titre = db.Column(db.String(100), nullable=False)
+    contenu = db.Column(db.Text, nullable=False)
+    date_poste = db.Column(db.DateTime, default=datetime.utcnow)
+
+# Créer la DB (exécuter une fois)
+with app.app_context():
+    db.create_all()
+
+@app.route('/')
+def index():
+    posts = Post.query.order_by(Post.date_poste.desc()).limit(3).all()
+    return render_template('index.html', posts=posts)
+
+@app.route('/contact', methods=['GET', 'POST'])
+def contact():
+    if request.method == 'POST':
+        nom = request.form['nom']
+        email = request.form['email']
+        message = request.form['message']
+        
+        # Ici vous pourriez envoyer un email réel
+        flash(f'Message reçu de {nom} ({email}) : {message[:50]}...', 'success')
+        return redirect(url_for('index'))
+    
+    return render_template('contact.html')
+
+@app.route('/admin/ajouter-post', methods=['GET', 'POST'])
+def ajouter_post():
+    if request.method == 'POST':
+        titre = request.form['titre']
+        contenu = request.form['contenu']
+        
+        nouveau_post = Post(titre=titre, contenu=contenu)
+        db.session.add(nouveau_post)
+        db.session.commit()
+        flash('Post ajouté avec succès!', 'success')
+        return redirect(url_for('index'))
+    
+    return render_template('index.html')  # Simplifié pour débutants
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)
+

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>⚙️ Admin - Nouveau post</h1>
+<form method="POST" style="background:white;padding:2rem;border-radius:10px;">
+    <input type="text" name="titre" placeholder="Titre du post" required style="width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:5px;">
+    <textarea name="contenu" placeholder="Contenu du post..." rows="10" required style="width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:5px;"></textarea>
+    <button type="submit" style="width:100%;padding:12px;background:#28a745;color:white;border:none;border-radius:5px;font-size:16px;cursor:pointer;">📤 Publier</button>
+</form>
+{% endblock %}

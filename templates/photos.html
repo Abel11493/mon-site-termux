@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <header>
+        <h1>📸 Galerie Photos</h1>
+        <p>Vos images uploadées</p>
+    </header>
+    
+    <div class="gallery">
+        {% for image in images %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='uploads/' + image.fichier) }}" alt="{{ image.titre }}">
+            <h3>{{ image.titre }}</h3>
+            <small>{{ image.date.strftime('%d/%m/%Y') }}</small>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div style="text-align:center;margin:3rem 0;">
+        <a href="/admin/upload" class="btn">➕ Ajouter photo</a>
+    </div>
+</div>
+{% endblock %}
